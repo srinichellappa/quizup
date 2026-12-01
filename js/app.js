@@ -52,23 +52,37 @@
     b.addEventListener('click', function () { show('home'); });
   });
 
-  // ---- who's on this phone (AJ or Dhaya, or any name) ----
+  // ---- who's playing. The Android app is AJ & Dhaya's; the web version (no Android bridge) is for anyone. ----
+  var WEB = !window.AndroidNet;
+  if (WEB) {
+    document.querySelector('.home-couple').style.display = 'none';
+    document.querySelector('.home-sub').textContent = 'Trivia with friends';
+    document.getElementById('home-foot').firstChild.textContent = 'Playing as ';
+  }
   function whoami() { return Store.get('net.name', ''); }
   function setWho(n) { Store.set('net.name', n); if (App.Net) App.Net.me.name = n; refreshHome(); }
   function askWho(then) {
-    var body = modal('<h2>Who\'s on this phone?</h2><p class="center muted">Your name shows on your partner\'s phone during a quiz.</p>' +
-      '<div class="who-pick"><button class="who-b who-a" data-n="AJ"><span class="av av-a">A</span>AJ</button>' +
-      '<button class="who-b who-d" data-n="Dhaya"><span class="av av-d">D</span>Dhaya</button></div>' +
-      '<p class="center muted small">Someone else? Type a name:</p><div class="who-row"><input class="who-in" maxlength="20" placeholder="Name"><button class="btn who-ok">OK</button></div>');
+    var body = WEB
+      ? modal('<h2>What\'s your name?</h2><p class="center muted">Friends see it on the challenges you send them.</p>' +
+          '<div class="who-row"><input class="who-in" maxlength="20" placeholder="Your name" value="' + esc(whoami()) + '"><button class="btn who-ok">OK</button></div>')
+      : modal('<h2>Who\'s on this phone?</h2><p class="center muted">Your name shows on your partner\'s phone during a quiz.</p>' +
+          '<div class="who-pick"><button class="who-b who-a" data-n="AJ"><span class="av av-a">A</span>AJ</button>' +
+          '<button class="who-b who-d" data-n="Dhaya"><span class="av av-d">D</span>Dhaya</button></div>' +
+          '<p class="center muted small">Someone else? Type a name:</p><div class="who-row"><input class="who-in" maxlength="20" placeholder="Name"><button class="btn who-ok">OK</button></div>');
     function done(n) { n = String(n || '').trim().slice(0, 20); if (!n) return; setWho(n); closeModal(); if (then) then(); }
     body.querySelectorAll('[data-n]').forEach(function (b) { b.addEventListener('click', function () { done(b.getAttribute('data-n')); }); });
     body.querySelector('.who-ok').addEventListener('click', function () { done(body.querySelector('.who-in').value); });
+    body.querySelector('.who-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') done(this.value); });
   }
   document.getElementById('who-btn').addEventListener('click', function () { askWho(); });
 
   function initial(n) { return String(n || '?').trim().charAt(0).toUpperCase() || '?'; }
-  /* Gold for AJ (or whoever is "me" if neither name), rose for Dhaya. */
-  function avClass(n) { n = String(n || '').toLowerCase(); return n.indexOf('dhaya') === 0 ? 'av-d' : n === 'aj' ? 'av-a' : 'av-x'; }
+  /* App: gold for AJ, rose for Dhaya. Web: gold for you, violet for everyone else. */
+  function avClass(n) {
+    n = String(n || '').toLowerCase();
+    if (WEB) return n && n === whoami().toLowerCase() ? 'av-a' : 'av-x';
+    return n.indexOf('dhaya') === 0 ? 'av-d' : n === 'aj' ? 'av-a' : 'av-x';
+  }
   function avatar(n, extra) { return '<span class="av ' + avClass(n) + (extra ? ' ' + extra : '') + '">' + esc(initial(n)) + '</span>'; }
 
   function refreshHome() {
@@ -85,7 +99,7 @@
   function vibrate(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
-  window.App = { Store: Store, show: show, modal: modal, closeModal: closeModal, screens: screens, esc: esc, vibrate: vibrate,
+  window.App = { web: WEB, Store: Store, show: show, modal: modal, closeModal: closeModal, screens: screens, esc: esc, vibrate: vibrate,
     shuffle: shuffle, refreshHome: refreshHome, whoami: whoami, askWho: askWho, avatar: avatar, avClass: avClass, initial: initial };
   setTimeout(function () { refreshHome(); if (!whoami()) askWho(); }, 0);
 })();

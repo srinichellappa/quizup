@@ -70,9 +70,9 @@
     var o = opts();
     var h = '<div class="card so-card"><h3>Category</h3><div class="cat-grid so-cats">' + cats().map(function (c) {
       var r = rec(c.id), size = bankSize(c.id), left = newLeft(c.id);
-      return '<button class="cat' + (c.id === o.cat ? ' sel' : '') + (c.id === 'psx' ? ' hard' : '') + '" data-cat="' + c.id + '" ' + style(c) + '>' +
+      return '<button class="cat' + (c.id === o.cat ? ' sel' : '') + (/^(psx|velpari)$/.test(c.id) ? ' hard' : '') + '" data-cat="' + c.id + '" ' + style(c) + '>' +
         '<span class="cat-ic">' + c.icon + '</span><b>' + c.name + '</b>' +
-        '<small>' + (c.id === 'psx' ? 'Tough quizmaster · ' : '') + size + ' questions' + (left && left < size ? ' · ' + left + ' new' : '') + '</small>' +
+        '<small>' + (/^(psx|velpari)$/.test(c.id) ? 'Tough quizmaster · ' : '') + size + ' questions' + (left && left < size ? ' · ' + left + ' new' : '') + '</small>' +
         (r.best !== null ? '<small class="so-best">Best ' + r.best + '%</small>' : '') + '</button>';
     }).join('') + '</div></div>';
     h += '<div class="card so-card"><h3>How many questions?</h3><div class="so-seg" data-k="n">' + COUNTS.map(function (n) {
@@ -224,7 +224,7 @@
       '<p>New questions come first. Quiz Night and Solo share the same list of questions this phone has seen.</p>' +
       '<p>Get one wrong and the right answer stays on screen until you tap <b>Next</b>. At the end, <b>Practise the ones I missed</b> replays only your misses.</p>' +
       '<p><b>Records</b> are kept per player and per category: best round (10+ questions), answered, and how many you\'ve mastered.</p>' +
-      '<p><b>&#x2694;&#xFE0F; Ponniyin Selvan: Expert</b> is the tough one: fine detail from all five parts of Kalki\'s novel.</p>');
+      '<p><b>&#x2694;&#xFE0F; Ponniyin Selvan: Expert</b> and <b>&#x1F3F9; Velpari: Expert</b> are the tough ones: fine detail from Kalki\'s novel and from Su. Venkatesan\'s Veerayuga Nayagan Velpari.</p>');
   });
 
   App.screens.solo = {
