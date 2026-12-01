@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Game Night</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<!-- ============ HOME ============ -->
+<section id="screen-home" class="screen active">
+  <header class="home-head">
+    <div class="home-hello" id="home-hello">Good evening</div>
+    <h1>Game&nbsp;Night</h1>
+    <div class="home-couple"><span class="av av-a">A</span><span class="amp">&amp;</span><span class="av av-d">D</span></div>
+    <p class="home-sub">AJ &amp; Dhaya</p>
+  </header>
+
+  <div class="home-rivalry" id="home-rivalry"></div>
+
+  <div class="home-cards">
+    <button class="game-card gc-quiz" data-go="quiz">
+      <div class="gc-art">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="gq1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#e9a93f"/></linearGradient>
+            <linearGradient id="gq2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fab"/><stop offset="1" stop-color="#e2557a"/></linearGradient>
+          </defs>
+          <path d="M18 26h52a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10H44l-14 12V72H18A10 10 0 0 1 8 62V36a10 10 0 0 1 10-10z" fill="url(#gq1)"/>
+          <text x="44" y="60" text-anchor="middle" font-size="32" font-weight="800" fill="#1b1538" font-family="Georgia,serif">?</text>
+          <path d="M104 48H66a8 8 0 0 0-8 8v22a8 8 0 0 0 8 8h22l12 10V86h4a8 8 0 0 0 8-8V56a8 8 0 0 0-8-8z" fill="url(#gq2)"/>
+          <text x="85" y="78" text-anchor="middle" font-size="26" font-weight="800" fill="#1b1538" font-family="Georgia,serif">!</text>
+        </svg>
+      </div>
+      <div class="gc-text">
+        <b>Quiz Night</b>
+        <small id="home-quiz-sub">Head-to-head trivia · 11 categories</small>
+        <div class="gc-chips"><span>&#x2615;</span><span>&#x1F48D;</span><span>&#x2728;</span><span>&#x26A1;</span><span>&#x1F9E0;</span><span>&#x1F52C;</span><span>&#x1FA90;</span><span>&#x269B;&#xFE0F;</span><span>&#x1F405;</span><span>&#x2694;&#xFE0F;</span><span>&#x1F3F9;</span></div>
+      </div>
+    </button>
+    <button class="game-card gc-solo" data-go="solo">
+      <div class="gc-art">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="gs1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fe8d0"/><stop offset="1" stop-color="#38c4a7"/></linearGradient>
+            <linearGradient id="gs2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#e9a93f"/></linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="44" fill="url(#gs1)"/>
+          <circle cx="60" cy="60" r="31" fill="#1b1538" opacity=".85"/>
+          <circle cx="60" cy="60" r="19" fill="url(#gs1)"/>
+          <circle cx="60" cy="60" r="8" fill="url(#gs2)"/>
+          <path d="M60 60L98 22" stroke="#f4effb" stroke-width="5" stroke-linecap="round"/>
+          <path d="M92 16l12-4-4 12-8 2z" fill="url(#gs2)"/>
+        </svg>
+      </div>
+      <div class="gc-text">
+        <b>Solo Quiz</b>
+        <small id="home-solo-sub">Just you · every category · optional timer</small>
+        <div class="gc-chips"><span>&#x1F3AF;</span><span>&#x23F1;&#xFE0F;</span><span>&#x1F525;</span><span>&#x1F3C6;</span><span>&#x2694;&#xFE0F;</span><span>&#x1F3F9;</span></div>
+      </div>
+    </button>
+    <div class="game-card gc-soon">
+      <div class="gc-art soon">+</div>
+      <div class="gc-text"><b>More games</b><small>Coming soon</small></div>
+    </div>
+  </div>
+  <div class="home-foot" id="home-foot">Who's on this phone? <button class="link" id="who-btn"></button></div>
+</section>
+
+<!-- ============ QUIZ NIGHT ============ -->
+<section id="screen-quiz" class="screen">
+  <div class="topbar">
+    <button class="tb-btn" data-back>&#x2039;</button>
+    <div class="tb-title">Quiz Night <span class="tb-tag" id="quiz-tag">Two phones</span></div>
+    <button class="tb-btn tb-pause" id="quiz-pause" aria-label="Pause">&#x275A;&#x275A;</button>
+    <button class="tb-btn" id="quiz-help">?</button>
+  </div>
+  <div class="q-body" id="quiz-body"></div>
+</section>
+
+<!-- ============ SOLO QUIZ ============ -->
+<section id="screen-solo" class="screen">
+  <div class="topbar">
+    <button class="tb-btn" data-back>&#x2039;</button>
+    <div class="tb-title">Solo Quiz <span class="tb-tag">Just you</span></div>
+    <button class="tb-btn tb-pause" id="solo-pause" aria-label="Pause">&#x275A;&#x275A;</button>
+    <button class="tb-btn" id="solo-help">?</button>
+  </div>
+  <div class="q-body" id="solo-body"></div>
+</section>
+
+<!-- ============ MODAL ============ -->
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-x" id="modal-x">&#x2715;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/net.js"></script>
+<script src="js/q-friends.js"></script>
+<script src="js/q-lotr.js"></script>
+<script src="js/q-starwars.js"></script>
+<script src="js/q-hp.js"></script>
+<script src="js/q-gk.js"></script>
+<script src="js/q-science.js"></script>
+<script src="js/q-space.js"></script>
+<script src="js/q-tbbt.js"></script>
+<script src="js/q-ps.js"></script>
+<script src="js/q-psx.js"></script>
+<script src="js/q-velpari.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/solo.js"></script>
+</body>
+</html>
